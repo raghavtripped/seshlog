@@ -41,7 +41,7 @@ import { formatMoney, formatBB } from "@/features/poker/lib/currencies";
 const PokerSessionDetail = () => {
   const { id } = useParams<{ id: string }>();
   const navigate = useNavigate();
-  const { session, isLoading, updateSession, deleteSession, refetch } = useSession(id);
+  const { session, isLoading, updateSession, deleteSession } = useSession(id);
   const { total: buyInTotal, refetch: refetchBuyIns } = useBuyIns(id);
   const { baseCurrency } = usePokerProfile();
 
@@ -210,7 +210,7 @@ const PokerSessionDetail = () => {
         </Card>
       )}
 
-      <BuyInList sessionId={session.id} currency={session.currency} onChange={refetch} />
+      <BuyInList sessionId={session.id} currency={session.currency} onChange={refetchBuyIns} />
       <KeyHandList sessionId={session.id} currency={session.currency} />
       <ReflectionForm
         session={session}
